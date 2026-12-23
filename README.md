@@ -1,16 +1,16 @@
 # Barber Reservation System
 
-A modern, scalable barber reservation system built with Next.js, FastAPI, and PostgreSQL. This monorepo includes a complete DevOps setup with Docker, CI/CD, and comprehensive testing.
+A Persian appointment booking system with separate customer, barber and admin views. See the [web setup guide](apps/web/README.md) to run the interface against FastAPI.
 
 ## 🏗️ Architecture
 
-- **Frontend**: Next.js 15+ with TypeScript, Tailwind CSS, and App Router
+- **Frontend**: Responsive RTL HTML, CSS and JavaScript with a Node.js server
 - **Backend**: FastAPI with SQLAlchemy, Alembic, and Pydantic
 - **Database**: PostgreSQL 16
 - **Containerization**: Docker with multi-stage builds
 - **Orchestration**: Docker Compose with dev/prod profiles
 - **CI/CD**: GitHub Actions
-- **Testing**: Vitest + React Testing Library (Frontend), pytest (Backend)
+- **Testing**: Node.js test runner (Frontend), pytest (Backend)
 - **Code Quality**: ESLint, Prettier, Ruff, Black
 
 ## 📁 Project Structure
@@ -18,13 +18,11 @@ A modern, scalable barber reservation system built with Next.js, FastAPI, and Po
 ```
 barber-reservation/
 ├── apps/
-│   ├── web/                 # Next.js frontend
-│   │   ├── src/
-│   │   │   ├── app/         # App Router pages
-│   │   │   ├── components/  # React components
-│   │   │   └── test/        # Test setup
-│   │   ├── package.json
-│   │   └── vitest.config.ts
+│   ├── web/                 # Persian web client
+│   │   ├── public/          # UI and original artwork
+│   │   ├── server.mjs       # Static assets and API proxy
+│   │   ├── server.test.mjs
+│   │   └── package.json
 │   └── api/                 # FastAPI backend
 │       ├── app/
 │       │   ├── api/v1/      # API routes
@@ -111,7 +109,7 @@ POSTGRES_PORT=5432
 
 # API Configuration
 SECRET_KEY=your-secret-key-here-generate-a-secure-one
-NEXT_PUBLIC_API_BASE_URL=http://localhost:9510
+BARBER_API_ORIGIN=http://127.0.0.1:9510
 ```
 
 ### Database Migrations
@@ -291,7 +289,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 🙏 Acknowledgments
 
-- Next.js team for the amazing React framework
+- Vazirmatn contributors for the Persian web font
 - FastAPI team for the high-performance Python API framework
 - PostgreSQL team for the reliable database system
 - Docker team for containerization technology

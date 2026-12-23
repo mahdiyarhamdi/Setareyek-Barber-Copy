@@ -1,0 +1,27 @@
+{
+  "name": "setareyek-barber-web",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs",
+    "lint": "eslint public/*.js *.mjs",
+    "format": "prettier --write public/*.js public/*.html public/*.css *.mjs",
+    "format:check": "prettier --check public/*.js public/*.html public/*.css *.mjs",
+    "test": "node --test",
+    "studio": "node server.mjs --studio",
+    "lint:fix": "npm run lint -- --fix"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@fontsource-variable/vazirmatn": "^5.1.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.30.0",
+    "eslint": "^9.30.0",
+    "globals": "^16.0.0",
+    "prettier": "^3.5.0"
+  }
+}
